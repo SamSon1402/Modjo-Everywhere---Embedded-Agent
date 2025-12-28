@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modjo Everywhere - Embedded AI Sales Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --bg-dark: #0a0a0f;
+            --bg-card: #141419;
+            --bg-elevated: #1e1e26;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #2e2e3a;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --hubspot-orange: #ff7a59;
+            --salesforce-blue: #00a1e0;
+            --gmail-red: #ea4335;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 2rem;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Main Layout */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Platform Tabs */
+        .platform-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-card);
+            padding: 0.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .platform-tab {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .platform-tab:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .platform-tab.active {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .platform-tab.active.hubspot {
+            background: rgba(255, 122, 89, 0.15);
+            color: var(--hubspot-orange);
+        }
+
+        .platform-tab.active.salesforce {
+            background: rgba(0, 161, 224, 0.15);
+            color: var(--salesforce-blue);
+        }
+
+        .platform-tab.active.gmail {
+            background: rgba(234, 67, 53, 0.15);
+            color: var(--gmail-red);
+        }
+
+        /* Mock App Container */
+        .mock-app {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        /* HubSpot Mock */
+        .hubspot-app {
+            display: grid;
+            grid-template-columns: 250px 1fr 380px;
+            height: 600px;
+        }
+
+        .hs-sidebar {
+            background: #2d3e50;
+            padding: 1rem;
+            border-right: 1px solid #3d4f61;
+        }
+
+        .hs-logo {
+            color: var(--hubspot-orange);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hs-nav-item {
+            padding: 0.6rem 0.75rem;
+            color: #a8c0d8;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+        }
+
+        .hs-nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hs-nav-item.active {
+            background: rgba(255, 122, 89, 0.15);
+            color: var(--hubspot-orange);
+        }
+
+        .hs-main {
+            background: #f5f8fa;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .hs-deal-header {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .hs-deal-title {
+            color: #33475b;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .hs-deal-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: #516f90;
+            font-size: 0.85rem;
+        }
+
+        .hs-deal-stage {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--hubspot-orange);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .hs-section {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .hs-section-title {
+            color: #33475b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hs-activity {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eaf0f6;
+        }
+
+        .hs-activity:last-child {
+            border-bottom: none;
+        }
+
+        .hs-activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #eaf0f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .hs-activity-content {
+            flex: 1;
+        }
+
+        .hs-activity-title {
+            color: #33475b;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .hs-activity-time {
+            color: #7c98b6;
+            font-size: 0.75rem;
+        }
+
+        /* Modjo Embedded Widget */
+        .modjo-widget {
+            background: var(--bg-dark);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .widget-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .widget-logo {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .widget-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .widget-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .widget-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-action {
+            padding: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .quick-action:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .quick-action-icon {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .quick-action-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Chat Interface */
+        .widget-chat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .chat-message.ai .chat-avatar {
+            background: var(--gradient-1);
+        }
+
+        .chat-message.user .chat-avatar {
+            background: var(--bg-elevated);
+        }
+
+        .chat-bubble {
+            max-width: 85%;
+            padding: 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .chat-message.ai .chat-bubble {
+            background: var(--bg-card);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: rgba(99, 102, 241, 0.2);
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-sources {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .source-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            border-radius: 4px;
+            margin-right: 0.25rem;
+        }
+
+        /* Widget Input */
+        .widget-input-area {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .widget-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            resize: none;
+        }
+
+        .widget-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .widget-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Insight Cards */
+        .insight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-icon {
+            font-size: 1rem;
+        }
+
+        .insight-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .insight-content {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .insight-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            background: var(--bg-elevated);
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Metrics Row */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-mini {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .metric-mini-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .metric-mini-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.125rem;
+        }
+
+        /* Platform indicator */
+        .platform-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-elevated);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Latency indicator */
+        .latency-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.7rem;
+            color: var(--success);
+            margin-left: auto;
+        }
+
+        .latency-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        /* Tab content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Salesforce Mock */
+        .salesforce-app {
+            display: grid;
+            grid-template-columns: 60px 1fr 380px;
+            height: 600px;
+        }
+
+        .sf-navbar {
+            background: #032d60;
+            padding: 0.75rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sf-nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .sf-nav-icon:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .sf-nav-icon.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .sf-main {
+            background: #f3f3f3;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .sf-header {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sf-record-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--salesforce-blue);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .sf-record-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #16325c;
+        }
+
+        .sf-record-type {
+            font-size: 0.8rem;
+            color: #54698d;
+        }
+
+        /* Gmail Mock */
+        .gmail-app {
+            display: grid;
+            grid-template-columns: 220px 1fr 380px;
+            height: 600px;
+        }
+
+        .gmail-sidebar {
+            background: #f6f8fc;
+            padding: 1rem;
+        }
+
+        .gmail-compose-btn {
+            background: white;
+            border: none;
+            padding: 0.875rem 1.5rem;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #3c4043;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .gmail-nav-item {
+            padding: 0.5rem 1rem;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.85rem;
+            color: #3c4043;
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+        }
+
+        .gmail-nav-item:hover {
+            background: #e8eaed;
+        }
+
+        .gmail-nav-item.active {
+            background: #fce8e6;
+            color: #d93025;
+            font-weight: 500;
+        }
+
+        .gmail-main {
+            background: white;
+            border-left: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .gmail-toolbar {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gmail-email-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .gmail-subject {
+            font-size: 1.25rem;
+            color: #202124;
+            margin-bottom: 1rem;
+        }
+
+        .gmail-sender {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .gmail-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        .gmail-sender-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #202124;
+        }
+
+        .gmail-sender-email {
+            font-size: 0.8rem;
+            color: #5f6368;
+        }
+
+        .gmail-body {
+            padding: 1.25rem;
+            font-size: 0.9rem;
+            color: #3c4043;
+            line-height: 1.7;
+        }
+
+        /* Typing animation */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.5rem 0;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+            40% { transform: translateY(-6px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🌐</div>
+                <span class="logo-text">Modjo Everywhere</span>
+            </div>
+            <div class="header-badges">
+                <span class="badge">Embedded Agent</span>
+                <span class="badge">Sub-500ms Response</span>
+                <span class="badge">Context-Aware</span>
+                <span class="badge">Multi-Platform</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Platform Tabs -->
+        <div class="platform-tabs">
+            <button class="platform-tab active hubspot" data-platform="hubspot" onclick="switchPlatform('hubspot')">
+                <span>🟠</span> HubSpot
+            </button>
+            <button class="platform-tab salesforce" data-platform="salesforce" onclick="switchPlatform('salesforce')">
+                <span>🔵</span> Salesforce
+            </button>
+            <button class="platform-tab gmail" data-platform="gmail" onclick="switchPlatform('gmail')">
+                <span>🔴</span> Gmail
+            </button>
+        </div>
+
+        <!-- HubSpot View -->
+        <div class="mock-app tab-content active" id="hubspot">
+            <div class="hubspot-app">
+                <!-- HubSpot Sidebar -->
+                <div class="hs-sidebar">
+                    <div class="hs-logo">
+                        <span>⬡</span> HubSpot
+                    </div>
+                    <div class="hs-nav-item">📊 Reporting</div>
+                    <div class="hs-nav-item">👥 Contacts</div>
+                    <div class="hs-nav-item">🏢 Companies</div>
+                    <div class="hs-nav-item active">💰 Deals</div>
+                    <div class="hs-nav-item">📋 Tasks</div>
+                    <div class="hs-nav-item">📞 Calls</div>
+                </div>
+
+                <!-- HubSpot Main Content -->
+                <div class="hs-main">
+                    <div class="hs-deal-header">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <div class="hs-deal-title">TechCorp Industries - Enterprise License</div>
+                                <div class="hs-deal-meta">
+                                    <span>💰 €125,000</span>
+                                    <span>👤 Sarah Chen (Champion)</span>
+                                    <span>📅 Close: Jan 15, 2025</span>
+                                </div>
+                            </div>
+                            <span class="hs-deal-stage">Negotiation</span>
+                        </div>
+                    </div>
+
+                    <div class="hs-section">
+                        <div class="hs-section-title">Recent Activity</div>
+                        <div class="hs-activity">
+                            <div class="hs-activity-icon">📞</div>
+                            <div class="hs-activity-content">
+                                <div class="hs-activity-title">Call with Sarah Chen - 32 min</div>
+                                <div class="hs-activity-time">Dec 23, 2024 • Recorded by Modjo</div>
+                            </div>
+                        </div>
+                        <div class="hs-activity">
+                            <div class="hs-activity-icon">✉️</div>
+                            <div class="hs-activity-content">
+                                <div class="hs-activity-title">Email: Follow-up on pricing proposal</div>
+                                <div class="hs-activity-time">Dec 22, 2024 • No response</div>
+                            </div>
+                        </div>
+                        <div class="hs-activity">
+                            <div class="hs-activity-icon">📝</div>
+                            <div class="hs-activity-content">
+                                <div class="hs-activity-title">Note: Budget confirmed for Q1</div>
+                                <div class="hs-activity-time">Dec 20, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hs-section">
+                        <div class="hs-section-title">Deal Properties</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; color: #516f90; font-size: 0.85rem;">
+                            <div><strong>Pipeline:</strong> Enterprise Sales</div>
+                            <div><strong>Lead Source:</strong> Inbound</div>
+                            <div><strong>Deal Owner:</strong> Pierre Martin</div>
+                            <div><strong>Next Step:</strong> Pricing review call</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modjo Widget -->
+                <div class="modjo-widget">
+                    <div class="widget-header">
+                        <div class="widget-logo">🤖</div>
+                        <div>
+                            <div class="widget-title">Modjo AI</div>
+                            <div class="widget-subtitle">TechCorp Industries</div>
+                        </div>
+                        <div class="latency-badge">
+                            <div class="latency-dot"></div>
+                            <span>~180ms</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-body">
+                        <div class="platform-indicator">
+                            <span>🟠</span>
+                            <span>Connected to HubSpot • Deal Context Active</span>
+                        </div>
+
+                        <div class="metrics-row">
+                            <div class="metric-mini">
+                                <div class="metric-mini-value">5</div>
+                                <div class="metric-mini-label">Calls</div>
+                            </div>
+                            <div class="metric-mini">
+                                <div class="metric-mini-value">12</div>
+                                <div class="metric-mini-label">Emails</div>
+                            </div>
+                            <div class="metric-mini">
+                                <div class="metric-mini-value" style="color: var(--warning);">⚠️</div>
+                                <div class="metric-mini-label">At Risk</div>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <div class="quick-action" onclick="triggerAction('prep')">
+                                <div class="quick-action-icon">📋</div>
+                                <div class="quick-action-label">Meeting Prep</div>
+                            </div>
+                            <div class="quick-action" onclick="triggerAction('summary')">
+                                <div class="quick-action-icon">📝</div>
+                                <div class="quick-action-label">Deal Summary</div>
+                            </div>
+                            <div class="quick-action" onclick="triggerAction('email')">
+                                <div class="quick-action-icon">✉️</div>
+                                <div class="quick-action-label">Draft Email</div>
+                            </div>
+                            <div class="quick-action" onclick="triggerAction('risk')">
+                                <div class="quick-action-icon">⚠️</div>
+                                <div class="quick-action-label">Risk Analysis</div>
+                            </div>
+                        </div>
+
+                        <div class="widget-chat" id="widgetChat">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <span class="insight-icon">⚠️</span>
+                                    <span class="insight-title">Deal Risk Detected</span>
+                                </div>
+                                <div class="insight-content">
+                                    Champion Sarah mentioned evaluating <strong>Gong</strong> in last call. Price objection raised twice. No response to last email (5 days).
+                                </div>
+                                <span class="insight-tag">📞 Dec 23 Call</span>
+                            </div>
+
+                            <div class="chat-message ai">
+                                <div class="chat-avatar">🤖</div>
+                                <div class="chat-bubble">
+                                    Based on recent activity, I recommend scheduling an executive alignment call. Sarah's main concerns are pricing and implementation timeline.
+                                    <div class="chat-sources">
+                                        <span class="source-tag">📞 5 calls analyzed</span>
+                                        <span class="source-tag">✉️ 12 emails</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-input-area">
+                        <textarea class="widget-input" placeholder="Ask about this deal..." rows="2" id="widgetInput" onkeypress="handleWidgetInput(event)"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Salesforce View -->
+        <div class="mock-app tab-content" id="salesforce">
+            <div class="salesforce-app">
+                <div class="sf-navbar">
+                    <div class="sf-nav-icon" style="color: white; font-size: 1.3rem;">☁️</div>
+                    <div class="sf-nav-icon">🏠</div>
+                    <div class="sf-nav-icon">👥</div>
+                    <div class="sf-nav-icon active">💰</div>
+                    <div class="sf-nav-icon">📊</div>
+                    <div class="sf-nav-icon">📋</div>
+                </div>
+
+                <div class="sf-main">
+                    <div class="sf-header">
+                        <div class="sf-record-icon">💰</div>
+                        <div>
+                            <div class="sf-record-name">TechCorp Industries - Enterprise License</div>
+                            <div class="sf-record-type">Opportunity • Negotiation/Review</div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                        <div style="color: #16325c; font-weight: 600; margin-bottom: 1rem;">Opportunity Details</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.85rem;">
+                            <div style="color: #54698d;">
+                                <div style="color: #16325c; margin-bottom: 0.25rem;">Amount</div>
+                                €125,000.00
+                            </div>
+                            <div style="color: #54698d;">
+                                <div style="color: #16325c; margin-bottom: 0.25rem;">Close Date</div>
+                                1/15/2025
+                            </div>
+                            <div style="color: #54698d;">
+                                <div style="color: #16325c; margin-bottom: 0.25rem;">Stage</div>
+                                Negotiation/Review
+                            </div>
+                            <div style="color: #54698d;">
+                                <div style="color: #16325c; margin-bottom: 0.25rem;">Probability</div>
+                                60%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modjo Widget for Salesforce -->
+                <div class="modjo-widget">
+                    <div class="widget-header">
+                        <div class="widget-logo">🤖</div>
+                        <div>
+                            <div class="widget-title">Modjo AI</div>
+                            <div class="widget-subtitle">Salesforce Connected</div>
+                        </div>
+                        <div class="latency-badge">
+                            <div class="latency-dot"></div>
+                            <span>~210ms</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-body">
+                        <div class="platform-indicator">
+                            <span>🔵</span>
+                            <span>Connected to Salesforce • Opportunity Context</span>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <span class="insight-icon">🎯</span>
+                                <span class="insight-title">MEDDIC Score: 4/6</span>
+                            </div>
+                            <div class="insight-content">
+                                ✅ Metrics • ✅ Economic Buyer • ✅ Decision Criteria<br>
+                                ⚠️ Decision Process • ❌ Identify Pain • ❌ Champion
+                            </div>
+                        </div>
+
+                        <div class="chat-message ai">
+                            <div class="chat-avatar">🤖</div>
+                            <div class="chat-bubble">
+                                Champion engagement has dropped. Recommend confirming Sarah Chen's authority and identifying additional stakeholders in the decision process.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-input-area">
+                        <textarea class="widget-input" placeholder="Ask Modjo AI..." rows="2"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gmail View -->
+        <div class="mock-app tab-content" id="gmail">
+            <div class="gmail-app">
+                <div class="gmail-sidebar">
+                    <button class="gmail-compose-btn">
+                        <span>✏️</span> Compose
+                    </button>
+                    <div class="gmail-nav-item active">📥 Inbox</div>
+                    <div class="gmail-nav-item">⭐ Starred</div>
+                    <div class="gmail-nav-item">⏰ Snoozed</div>
+                    <div class="gmail-nav-item">📤 Sent</div>
+                    <div class="gmail-nav-item">📝 Drafts</div>
+                </div>
+
+                <div class="gmail-main">
+                    <div class="gmail-toolbar">
+                        <span style="color: #5f6368;">←</span>
+                        <span style="color: #5f6368; margin-left: 1rem;">Archive</span>
+                        <span style="color: #5f6368; margin-left: 1rem;">Delete</span>
+                        <span style="color: #5f6368; margin-left: 1rem;">Mark as unread</span>
+                    </div>
+
+                    <div class="gmail-email-header">
+                        <div class="gmail-subject">Re: Enterprise License Pricing - Follow Up</div>
+                        <div class="gmail-sender">
+                            <div class="gmail-avatar">SC</div>
+                            <div>
+                                <div class="gmail-sender-name">Sarah Chen</div>
+                                <div class="gmail-sender-email">sarah.chen@techcorp.com</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gmail-body">
+                        Hi Pierre,<br><br>
+
+                        Thanks for the updated proposal. I've reviewed it with my team and we have a few remaining questions about the implementation timeline and support options.<br><br>
+
+                        We're also looking at one other vendor to ensure we make the right choice. Could you help me understand what makes Modjo different from Gong in terms of ROI?<br><br>
+
+                        Would it be possible to schedule a call next week with your technical team?<br><br>
+
+                        Best regards,<br>
+                        Sarah
+                    </div>
+                </div>
+
+                <!-- Modjo Widget for Gmail -->
+                <div class="modjo-widget">
+                    <div class="widget-header">
+                        <div class="widget-logo">🤖</div>
+                        <div>
+                            <div class="widget-title">Modjo AI</div>
+                            <div class="widget-subtitle">Email Assistant</div>
+                        </div>
+                        <div class="latency-badge">
+                            <div class="latency-dot"></div>
+                            <span>~150ms</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-body">
+                        <div class="platform-indicator">
+                            <span>🔴</span>
+                            <span>Gmail • Deal: TechCorp (€125K)</span>
+                        </div>
+
+                        <div class="insight-card" style="border-left: 3px solid var(--warning);">
+                            <div class="insight-header">
+                                <span class="insight-icon">🔍</span>
+                                <span class="insight-title">Email Analysis</span>
+                            </div>
+                            <div class="insight-content">
+                                <strong>Competitor mentioned:</strong> Gong<br>
+                                <strong>Tone:</strong> Professional, cautious<br>
+                                <strong>Intent:</strong> Seeking differentiation
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <div class="quick-action" onclick="draftReply()">
+                                <div class="quick-action-icon">✉️</div>
+                                <div class="quick-action-label">Draft Reply</div>
+                            </div>
+                            <div class="quick-action" onclick="getCompInsight()">
+                                <div class="quick-action-icon">🆚</div>
+                                <div class="quick-action-label">Gong Battle Card</div>
+                            </div>
+                        </div>
+
+                        <div class="chat-message ai">
+                            <div class="chat-avatar">🤖</div>
+                            <div class="chat-bubble">
+                                Sarah is in evaluation mode. I've found 3 key differentiators from your battle cards: GDPR compliance, European support, and 30% lower TCO. Want me to draft a response?
+                                <div class="chat-sources">
+                                    <span class="source-tag">📊 Battle Card</span>
+                                    <span class="source-tag">📞 Call History</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-input-area">
+                        <textarea class="widget-input" placeholder="Ask about this email..." rows="2"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchPlatform(platform) {
+            // Update tabs
+            document.querySelectorAll('.platform-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.platform === platform) {
+                    tab.classList.add('active');
+                }
+            });
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(platform).classList.add('active');
+        }
+
+        function triggerAction(action) {
+            const chat = document.getElementById('widgetChat');
+            
+            // Add user message
+            const userMsg = {
+                'prep': 'Prepare me for my next meeting with TechCorp',
+                'summary': 'Give me a deal summary',
+                'email': 'Draft a follow-up email',
+                'risk': 'What are the risks on this deal?'
+            }[action];
+
+            chat.innerHTML += `
+                <div class="chat-message user">
+                    <div class="chat-avatar">👤</div>
+                    <div class="chat-bubble">${userMsg}</div>
+                </div>
+            `;
+
+            // Add typing indicator
+            chat.innerHTML += `
+                <div class="chat-message ai" id="typing">
+                    <div class="chat-avatar">🤖</div>
+                    <div class="chat-bubble">
+                        <div class="typing-indicator">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            chat.scrollTop = chat.scrollHeight;
+
+            // Simulate response
+            setTimeout(() => {
+                document.getElementById('typing').remove();
+
+                const responses = {
+                    'prep': `<strong>Meeting Prep: TechCorp</strong><br><br>
+                        📌 <strong>Key topics to address:</strong><br>
+                        • ROI comparison vs Gong<br>
+                        • Implementation timeline (they need <60 days)<br>
+                        • European data compliance<br><br>
+                        ⚠️ <strong>Watch out for:</strong><br>
+                        • Sarah mentioned budget review in last call<br>
+                        • CFO approval still pending`,
+                    'summary': `<strong>Deal Summary: TechCorp Industries</strong><br><br>
+                        💰 Value: €125,000 | Stage: Negotiation<br>
+                        👤 Champion: Sarah Chen (VP Sales Ops)<br>
+                        📅 Expected close: Jan 15, 2025<br><br>
+                        📊 5 calls | 12 emails | 45 days in pipeline<br><br>
+                        ⚠️ Risk: Competitor evaluation + Champion going quiet`,
+                    'email': `<strong>Suggested email:</strong><br><br>
+                        Subject: TechCorp x Modjo - ROI Analysis & Next Steps<br><br>
+                        Hi Sarah,<br><br>
+                        Following up on your questions about implementation and ROI. I've attached a comparison that shows how we've helped similar companies achieve 40% faster onboarding than alternatives...<br><br>
+                        <em>[Draft saved to Outreach]</em>`,
+                    'risk': `<strong>Risk Analysis: TechCorp</strong><br><br>
+                        🔴 <strong>High Risk Signals:</strong><br>
+                        • Competitor Gong mentioned 2x in last call<br>
+                        • No response to last email (5 days)<br>
+                        • Champion engagement down 40%<br><br>
+                        🟡 <strong>Medium Risk:</strong><br>
+                        • Budget review mentioned<br>
+                        • Decision timeline unclear<br><br>
+                        ✅ <strong>Recommended actions:</strong><br>
+                        1. Request executive alignment call<br>
+                        2. Send ROI comparison doc<br>
+                        3. Identify additional stakeholders`
+                };
+
+                chat.innerHTML += `
+                    <div class="chat-message ai">
+                        <div class="chat-avatar">🤖</div>
+                        <div class="chat-bubble">
+                            ${responses[action]}
+                            <div class="chat-sources">
+                                <span class="source-tag">📞 5 calls</span>
+                                <span class="source-tag">✉️ 12 emails</span>
+                                <span class="source-tag">⚡ 180ms</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                chat.scrollTop = chat.scrollHeight;
+            }, 800);
+        }
+
+        function handleWidgetInput(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                const input = document.getElementById('widgetInput');
+                const query = input.value.trim();
+                if (query) {
+                    // Simulate processing
+                    triggerAction('summary');
+                    input.value = '';
+                }
+            }
+        }
+
+        function draftReply() {
+            alert('Draft reply feature - Would generate personalized response based on deal context and battle cards');
+        }
+
+        function getCompInsight() {
+            alert('Battle Card: Modjo vs Gong\n\n✅ GDPR compliant (EU hosting)\n✅ 30% lower TCO\n✅ European language support\n✅ Faster implementation');
+        }
+    </script>
+</body>
+</html>
